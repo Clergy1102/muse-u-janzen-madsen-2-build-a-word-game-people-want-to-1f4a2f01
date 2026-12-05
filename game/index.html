@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORD ECHO — The Words Remember</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="stage">
+
+  <!-- Title screen: the rules live here, so the cover screenshot teaches the game. -->
+  <section id="screen-title" class="screen">
+    <p class="kicker">A SIX-ROUND WORD STRATEGY GAME</p>
+    <h1>WORD<br>ECHO<span class="dot">.</span></h1>
+    <p class="subtitle">THE WORDS REMEMBER</p>
+    <p class="tagline">Every word leaves a trace. Every trace changes your next move.</p>
+    <ol class="howto">
+      <li><b>1 · Choose a word</b><span>Pick one of three five-letter words. From round two on, it must contain your echo.</span></li>
+      <li><b>2 · Pass one letter</b><span>Tap a letter of your word to pass it forward as the next echo. Golden letters keep a path open.</span></li>
+      <li><b>3 · Use that letter</b><span>Your next word must contain the echo. No repeats, no echo twice in a row. Finish six rounds.</span></li>
+    </ol>
+    <p class="facts">6 ROUNDS · NO REPEATS · 600+ WORDS · OFFLINE EDITION</p>
+    <button id="btn-start" type="button" class="primary">START ECHO →</button>
+    <p id="title-message" class="message"></p>
+  </section>
+
+  <!-- Play screen: one round at a time, everything the player needs in view. -->
+  <section id="screen-play" class="screen hidden">
+    <header class="topbar">
+      <span id="round-label">ROUND 01 / 06</span>
+      <span id="score-label">SCORE 0</span>
+    </header>
+    <div class="echo-panel">
+      <span class="echo-label">YOUR CURRENT ECHO</span>
+      <span id="echo-big">—</span>
+      <span id="echo-rule" class="echo-rule"></span>
+    </div>
+    <div id="candidates" class="candidates"></div>
+    <p id="tiles-hint" class="hint"></p>
+    <div id="letter-tiles" class="tiles"></div>
+    <p id="echo-preview" class="preview"></p>
+    <p id="play-message" class="message"></p>
+    <div class="trail-box">
+      <h2>YOUR WORD TRAIL</h2>
+      <ol id="trail" class="trail"></ol>
+    </div>
+    <button id="btn-end-run" type="button" class="quiet">END RUN</button>
+  </section>
+
+  <!-- End screen: the whole run, scored line by line. -->
+  <section id="screen-end" class="screen hidden">
+    <p class="kicker">WORD ECHO — THE WORDS REMEMBER</p>
+    <h1 id="end-title">THE WORDS REMEMBER.</h1>
+    <p id="end-rounds" class="subtitle"></p>
+    <p class="final-score"><span>FINAL SCORE</span><strong id="end-score">0</strong></p>
+    <ul id="score-lines" class="score-lines"></ul>
+    <p class="sequence">YOUR ECHO SEQUENCE<br><strong id="echo-sequence">—</strong></p>
+    <p id="echo-unique" class="facts"></p>
+    <p id="end-message" class="message"></p>
+    <div class="end-buttons">
+      <button id="btn-again" type="button" class="primary">PLAY AGAIN</button>
+      <button id="btn-rules" type="button" class="quiet">VIEW RULES</button>
+    </div>
+  </section>
+
+</main>
+<script src="src/words.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/state.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
